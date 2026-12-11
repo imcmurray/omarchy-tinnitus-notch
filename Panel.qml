@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -32,7 +33,7 @@ Panel {
   property var meterBefore: []
   property var meterAfter: []
 
-  readonly property color ink: root.bar ? root.bar.foreground : Color.foreground
+  readonly property color ink: root.bar ? root.bar.foreground : Commons.Color.foreground
   readonly property bool meterLive: enabled
     && meterActive
     && !meterQuiet
@@ -355,7 +356,7 @@ Panel {
             id: heroIcon
             textFormat: Text.PlainText
             text: "󰋋"
-            color: root.bar ? root.bar.foreground : Color.foreground
+            color: root.bar ? root.bar.foreground : Commons.Color.foreground
             font.family: root.bar ? root.bar.fontFamily : Style.font.family
             font.pixelSize: Style.font.display
             opacity: root.enabled ? 1.0 : 0.45
@@ -366,7 +367,7 @@ Panel {
           ToggleSwitch {
             id: powerSwitch
             checked: root.enabled
-            foreground: root.bar ? root.bar.foreground : Color.foreground
+            foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             onToggled: root.setEnabled(!root.enabled)
@@ -383,7 +384,7 @@ Panel {
 
             Text {
               text: "Tinnitus notch"
-              color: root.bar ? root.bar.foreground : Color.foreground
+              color: root.bar ? root.bar.foreground : Commons.Color.foreground
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.title
               font.bold: true
@@ -394,7 +395,7 @@ Panel {
             Text {
               textFormat: Text.PlainText
               text: root.enabled ? "ON · PLAYBACK ONLY" : "OFF"
-              color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.4)
+              color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.4)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -405,7 +406,7 @@ Panel {
         }
 
         PanelSeparator {
-          foreground: root.bar ? root.bar.foreground : Color.foreground
+          foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
         }
 
         Column {
@@ -419,7 +420,7 @@ Panel {
             PanelSectionHeader {
               id: freqHeader
               text: "PITCH"
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               anchors.left: parent.left
               anchors.verticalCenter: parent.verticalCenter
@@ -429,7 +430,7 @@ Panel {
               id: freqReadout
               textFormat: Text.PlainText
               text: root.freqText
-              color: root.bar ? root.bar.foreground : Color.foreground
+              color: root.bar ? root.bar.foreground : Commons.Color.foreground
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.subtitle
               font.bold: true
@@ -457,7 +458,7 @@ Panel {
             Button {
               text: "-100"
               bordered: true
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               fontSize: Style.font.caption
               onClicked: root.nudge(-100)
@@ -465,7 +466,7 @@ Panel {
             Button {
               text: "-10"
               bordered: true
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               fontSize: Style.font.caption
               onClicked: root.nudge(-10)
@@ -473,7 +474,7 @@ Panel {
             Button {
               text: "+10"
               bordered: true
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               fontSize: Style.font.caption
               onClicked: root.nudge(10)
@@ -481,7 +482,7 @@ Panel {
             Button {
               text: "+100"
               bordered: true
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               fontSize: Style.font.caption
               onClicked: root.nudge(100)
@@ -489,7 +490,7 @@ Panel {
             Button {
               text: "÷2"
               bordered: true
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               fontSize: Style.font.caption
               onClicked: root.queueFreq(root.freq / 2)
@@ -497,7 +498,7 @@ Panel {
             Button {
               text: "×2"
               bordered: true
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               fontSize: Style.font.caption
               onClicked: root.queueFreq(root.freq * 2)
@@ -516,7 +517,7 @@ Panel {
             PanelSectionHeader {
               id: widthHeader
               text: "WIDTH"
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               anchors.left: parent.left
               anchors.verticalCenter: parent.verticalCenter
@@ -526,7 +527,7 @@ Panel {
               id: widthReadout
               textFormat: Text.PlainText
               text: root.widthLabel(root.notchQ)
-              color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.4)
+              color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.4)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -553,7 +554,7 @@ Panel {
               text: "Thin"
               bordered: true
               selected: root.notchQ >= 10
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               onClicked: root.queueQ(12)
             }
@@ -561,7 +562,7 @@ Panel {
               text: "Medium"
               bordered: true
               selected: root.notchQ >= 4 && root.notchQ < 10
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               onClicked: root.queueQ(8)
             }
@@ -569,7 +570,7 @@ Panel {
               text: "Octave"
               bordered: true
               selected: root.notchQ < 4
-              foreground: root.bar ? root.bar.foreground : Color.foreground
+              foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
               fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
               onClicked: root.queueQ(1.41)
             }
@@ -598,7 +599,7 @@ Panel {
               textFormat: Text.PlainText
               text: root.cutReadout()
               color: (root.meterLive && typeof root.meterCutDb === "number" && root.meterCutDb <= -6)
-                ? Color.accent
+                ? Commons.Color.accent
                 : Qt.darker(root.ink, 1.4)
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
@@ -654,7 +655,7 @@ Panel {
                   anchors.bottom: parent.bottom
                   radius: 1
                   width: root.meterLive ? parent.width * 0.62 : parent.width
-                  color: (!root.meterLive || index === 12) ? Color.accent : root.ink
+                  color: (!root.meterLive || index === 12) ? Commons.Color.accent : root.ink
                   opacity: root.meterLive ? 0.95 : (root.enabled ? 0.5 : 0.28)
                   height: {
                     var level = root.meterLive ? 0 : root.expectedNotch(index)
@@ -671,7 +672,7 @@ Panel {
                   anchors.top: parent.top
                   width: parent.width
                   height: 2
-                  color: Color.accent
+                  color: Commons.Color.accent
                 }
               }
             }
@@ -694,7 +695,7 @@ Panel {
             Text {
               textFormat: Text.PlainText
               text: root.freqText
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -727,7 +728,7 @@ Panel {
           text: root.toneBusy ? "Playing match tone…" : "Play match tone"
           bordered: true
           enabled: !root.toneBusy
-          foreground: root.bar ? root.bar.foreground : Color.foreground
+          foreground: root.bar ? root.bar.foreground : Commons.Color.foreground
           fontFamily: root.bar ? root.bar.fontFamily : Style.font.family
           onClicked: root.playTone()
         }
@@ -736,7 +737,7 @@ Panel {
           width: parent.width
           wrapMode: Text.WordWrap
           textFormat: Text.PlainText
-          color: Qt.darker(root.bar ? root.bar.foreground : Color.foreground, 1.35)
+          color: Qt.darker(root.bar ? root.bar.foreground : Commons.Color.foreground, 1.35)
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           font.pixelSize: Style.font.caption
           text: "Match the tone to the ring, then leave the notch on for music and video. Scroll the bar icon to nudge the pitch. The ring is in the ear, so silence still rings. Thin is the least obvious cut. Octave is about the width used in notched-music studies. The microphone is left alone."
